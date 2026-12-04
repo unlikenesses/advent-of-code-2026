@@ -24,10 +24,16 @@ func main() {
 	// sort it by qty
 	sort.Slice(ids, func(i, j int) bool { return m[ids[i]] > m[ids[j]] })
 
-	for _, id := range ids {
-		fmt.Println(id, "qty", m[id])
-	}
-
 	// get solution
+	partOne(ids)
+	partTwo(ids)
+}
+
+func partOne(ids []int) {
 	fmt.Println(ids[0] * ids[1] * ids[2])
+}
+
+func partTwo(ids []int) {
+	l := len(ids)
+	fmt.Println(ids[l-1] * ids[l-2] * ids[l-3])
 }
